@@ -1,0 +1,249 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="ArrayMesh" path="res://isla_tradicional/terreno.obj" id="terreno"]
+[ext_resource type="ArrayMesh" path="res://isla_tradicional/arbol_1.obj" id="arbol_1"]
+[ext_resource type="ArrayMesh" path="res://isla_tradicional/arbol_2.obj" id="arbol_2"]
+[ext_resource type="ArrayMesh" path="res://isla_tradicional/arbol_3.obj" id="arbol_3"]
+[ext_resource type="Texture2D" path="res://isla_tradicional/textura_terreno.png" id="textura"]
+[ext_resource type="Shader" path="res://isla_tradicional/agua.gdshader" id="shader_agua"]
+
+[sub_resource type="StandardMaterial3D" id="mat_terreno"]
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("textura")
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_arbol"]
+cull_mode = 2
+vertex_color_use_as_albedo = true
+roughness = 0.8
+
+[sub_resource type="PlaneMesh" id="plano_agua"]
+size = Vector2(600, 600)
+subdivide_width = 250
+subdivide_depth = 250
+
+[sub_resource type="ShaderMaterial" id="mat_agua"]
+shader = ExtResource("shader_agua")
+
+[sub_resource type="SphereMesh" id="esfera_fogata"]
+radius = 0.25
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="mat_fogata"]
+albedo_color = Color(1, 0.5, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.5, 0.1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="ProceduralSkyMaterial" id="cielo_mat"]
+sky_top_color = Color(0.25, 0.5, 0.85, 1)
+sky_horizon_color = Color(0.75, 0.85, 0.95, 1)
+ground_horizon_color = Color(0.75, 0.85, 0.95, 1)
+
+[sub_resource type="Sky" id="cielo"]
+sky_material = SubResource("cielo_mat")
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 2
+sky = SubResource("cielo")
+ambient_light_source = 3
+ambient_light_energy = 0.6
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.75, 0.85, 0.95, 1)
+fog_density = 0.0015
+
+[node name="Isla" type="Node3D"]
+
+[node name="Terreno" type="MeshInstance3D" parent="."]
+mesh = ExtResource("terreno")
+material_override = SubResource("mat_terreno")
+
+[node name="Agua" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("plano_agua")
+material_override = SubResource("mat_agua")
+
+[node name="Arboles" type="Node3D" parent="."]
+
+[node name="Arbol01" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-0.90603, 0.00000, 0.59141, 0.00000, 1.08197, 0.00000, -0.59141, 0.00000, -0.90603, 5.74112, 2.85858, -21.48977)
+mesh = ExtResource("arbol_3")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol02" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-0.69968, 0.00000, 0.26229, 0.00000, 0.74723, 0.00000, -0.26229, 0.00000, -0.69968, 22.22616, 3.15930, -20.41639)
+mesh = ExtResource("arbol_3")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol03" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-1.08205, 0.00000, 0.36754, 0.00000, 1.14277, 0.00000, -0.36754, 0.00000, -1.08205, -29.73645, 2.33253, 13.68990)
+mesh = ExtResource("arbol_3")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol04" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(1.23976, 0.00000, -0.04720, 0.00000, 1.24066, 0.00000, 0.04720, 0.00000, 1.23976, -7.49050, 2.58274, -32.03728)
+mesh = ExtResource("arbol_1")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol05" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-0.87352, 0.00000, 0.31082, 0.00000, 0.92717, 0.00000, -0.31082, 0.00000, -0.87352, -13.10035, 0.80820, 41.14255)
+mesh = ExtResource("arbol_2")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol06" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-0.50119, 0.00000, 0.70760, 0.00000, 0.86712, 0.00000, -0.70760, 0.00000, -0.50119, 42.33134, 1.02210, 11.68415)
+mesh = ExtResource("arbol_3")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol07" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-1.20677, 0.00000, 0.14119, 0.00000, 1.21501, 0.00000, -0.14119, 0.00000, -1.20677, 12.78323, 2.84821, -7.00715)
+mesh = ExtResource("arbol_2")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol08" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(0.19387, 0.00000, 1.14938, 0.00000, 1.16562, 0.00000, -1.14938, 0.00000, 0.19387, -4.14427, 2.98367, 26.26435)
+mesh = ExtResource("arbol_2")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol09" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(0.80480, 0.00000, -0.26454, 0.00000, 0.84716, 0.00000, 0.26454, 0.00000, 0.80480, -18.27337, 2.85352, 26.98443)
+mesh = ExtResource("arbol_2")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol10" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-0.68431, 0.00000, -0.47178, 0.00000, 0.83118, 0.00000, 0.47178, 0.00000, -0.68431, -35.45263, 2.58053, -13.55256)
+mesh = ExtResource("arbol_3")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol11" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-0.78805, 0.00000, -0.08119, 0.00000, 0.79222, 0.00000, 0.08119, 0.00000, -0.78805, -42.66623, 1.22993, -2.40596)
+mesh = ExtResource("arbol_1")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol12" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(0.43708, 0.00000, 0.71817, 0.00000, 0.84072, 0.00000, -0.71817, 0.00000, 0.43708, 14.25976, 1.51714, -37.96054)
+mesh = ExtResource("arbol_1")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol13" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(0.52543, 0.00000, 1.02740, 0.00000, 1.15396, 0.00000, -1.02740, 0.00000, 0.52543, -5.44169, 2.61776, -2.58645)
+mesh = ExtResource("arbol_3")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol14" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-0.36520, 0.00000, 0.97462, 0.00000, 1.04080, 0.00000, -0.97462, 0.00000, -0.36520, 40.02247, 1.96375, -3.51476)
+mesh = ExtResource("arbol_3")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol15" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(0.74968, 0.00000, 0.49228, 0.00000, 0.89686, 0.00000, -0.49228, 0.00000, 0.74968, -23.39456, 2.84430, -6.69424)
+mesh = ExtResource("arbol_1")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol16" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-0.81634, 0.00000, -0.24559, 0.00000, 0.85248, 0.00000, 0.24559, 0.00000, -0.81634, 9.87670, 1.28820, 41.59890)
+mesh = ExtResource("arbol_1")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol17" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(0.73050, 0.00000, -0.10672, 0.00000, 0.73825, 0.00000, 0.10672, 0.00000, 0.73050, 33.07606, 1.76582, 21.75631)
+mesh = ExtResource("arbol_2")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol18" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(0.13190, 0.00000, 1.17650, 0.00000, 1.18387, 0.00000, -1.17650, 0.00000, 0.13190, 9.36436, 2.80333, 20.44274)
+mesh = ExtResource("arbol_1")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol19" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-0.71732, 0.00000, 0.23569, 0.00000, 0.75505, 0.00000, -0.23569, 0.00000, -0.71732, 20.19623, 2.06799, 28.90627)
+mesh = ExtResource("arbol_3")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol20" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(1.15645, 0.00000, -0.42855, 0.00000, 1.23330, 0.00000, 0.42855, 0.00000, 1.15645, 28.11323, 0.99128, -33.46296)
+mesh = ExtResource("arbol_3")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol21" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-0.11872, 0.00000, -0.69905, 0.00000, 0.70906, 0.00000, 0.69905, 0.00000, -0.11872, -0.46787, 1.01160, -44.79596)
+mesh = ExtResource("arbol_2")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol22" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-0.47525, 0.00000, -0.63045, 0.00000, 0.78951, 0.00000, 0.63045, 0.00000, -0.47525, -19.70147, 2.91118, -25.88750)
+mesh = ExtResource("arbol_1")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol23" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-1.02163, 0.00000, 0.66823, 0.00000, 1.22076, 0.00000, -0.66823, 0.00000, -1.02163, -16.75253, 3.17437, 8.02202)
+mesh = ExtResource("arbol_1")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol24" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-0.57784, 0.00000, 1.14802, 0.00000, 1.28524, 0.00000, -1.14802, 0.00000, -0.57784, 15.92316, 2.76223, 8.00829)
+mesh = ExtResource("arbol_2")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol25" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-0.66034, 0.00000, -0.26616, 0.00000, 0.71196, 0.00000, 0.26616, 0.00000, -0.66034, 26.72035, 2.99476, -6.73931)
+mesh = ExtResource("arbol_2")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol26" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(0.37252, 0.00000, -0.82586, 0.00000, 0.90599, 0.00000, 0.82586, 0.00000, 0.37252, -0.34219, 3.03487, 8.51996)
+mesh = ExtResource("arbol_1")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol27" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-0.23611, 0.00000, -0.71421, 0.00000, 0.75223, 0.00000, 0.71421, 0.00000, -0.23611, -8.02585, 2.89184, -18.29494)
+mesh = ExtResource("arbol_2")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol28" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(1.12549, 0.00000, 0.19960, 0.00000, 1.14305, 0.00000, -0.19960, 0.00000, 1.12549, -34.78945, 0.93731, -26.95549)
+mesh = ExtResource("arbol_2")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol29" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(-0.61758, 0.00000, 1.08033, 0.00000, 1.24439, 0.00000, -1.08033, 0.00000, -0.61758, 33.94767, 1.81708, -17.03618)
+mesh = ExtResource("arbol_2")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol30" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(0.59379, 0.00000, 0.72862, 0.00000, 0.93993, 0.00000, -0.72862, 0.00000, 0.59379, 28.77465, 2.47824, 8.61599)
+mesh = ExtResource("arbol_2")
+material_override = SubResource("mat_arbol")
+
+[node name="Arbol31" type="MeshInstance3D" parent="Arboles"]
+transform = Transform3D(0.68038, 0.00000, -0.21085, 0.00000, 0.71230, 0.00000, 0.21085, 0.00000, 0.68038, -32.00663, 1.12714, 26.17150)
+mesh = ExtResource("arbol_3")
+material_override = SubResource("mat_arbol")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.81915, 0.36869, -0.43939, 0.00000, 0.76604, 0.64279, 0.57358, -0.52654, 0.62751, 0.00000, 0.00000, 0.00000)
+light_color = Color(1, 0.92, 0.78, 1)
+light_energy = 1.3
+shadow_enabled = true
+shadow_bias = 0.05
+directional_shadow_max_distance = 240.0
+
+[node name="Fogata" type="OmniLight3D" parent="."]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 8.00000, 3.96518, 6.00000)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 2.2
+shadow_enabled = true
+omni_range = 14.0
+
+[node name="Brasa" type="MeshInstance3D" parent="Fogata"]
+mesh = SubResource("esfera_fogata")
+material_override = SubResource("mat_fogata")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Camara" type="Camera3D" parent="."]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 0.89799, 0.44002, 0.00000, -0.44002, 0.89799, 0.00000, 50.00000, 100.00000)
+current = true
+far = 1000.0
